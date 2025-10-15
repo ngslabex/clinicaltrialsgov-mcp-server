@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Server Test Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            margin: 0;
+            height: 100vh;
+            background-color: #f4f7f9;
+        }
+        .sidebar {
+            width: 350px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .form-group .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .results-panel {
+            background-color: #ffffff;
+            border-radius: 5px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>MCP Server Test</h1>
+        <form id="mcp-form">
+            <div class="form-group">
+                <label for="condition">Condition/Disease</label>
+                <input type="text" id="condition" name="condition">
+            </div>
+            <div class="form-group">
+                <label for="other-terms">Other Terms</label>
+                <input type="text" id="other-terms" name="other-terms">
+            </div>
+            <div class="form-group">
+                <label for="intervention">Intervention/Treatment</label>
+                <input type="text" id="intervention" name="intervention">
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location">
+            </div>
+            <div class="form-group">
+                <label for="study-status">Study Status</label>
+                <select id="study-status" name="study-status">
+                    <option value="all">All studies</option>
+                    <option value="recruiting">Recruiting and not yet recruiting studies</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Sex</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="sex" value="all" checked> All</label>
+                    <label><input type="radio" name="sex" value="male"> Male</label>
+                    <label><input type="radio" name="sex" value="female"> Female</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="text" id="age" name="age" placeholder="e.g., 18-65 or any">
+            </div>
+            <div class="form-group">
+                <label for="study-phase">Study Phase</label>
+                <select id="study-phase" name="study-phase">
+                    <option value="all">All Phases</option>
+                    <option value="phase1">Phase 1</option>
+                    <option value="phase2">Phase 2</option>
+                    <option value="phase3">Phase 3</option>
+                    <option value="phase4">Phase 4</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Send Request</button>
+        </form>
+    </div>
+    <div class="main-content">
+        <h2>Server Response</h2>
+        <div class="results-panel" id="results">
+            <p>Results will be displayed here...</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
